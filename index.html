@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="bytes-ayush">
+    <title>Ayush-py</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="bg-video-wrap" id="bgVideoWrap" aria-hidden="true">
+    <video
+        class="bg-video"
+        id="bgVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="">
+        <source src="video/anime.mp4" type="video/mp4">
+    </video>
+    <div class="bg-video-overlay"></div>
+</div>
+
+
+<nav id="mainNav">
+    <div class="nav-container">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+</div>
+
+
+<div class="profile-wrapper">
+    <div class="profile-glow"></div>
+    <img src="logo/ayush.jpg" class="profile-pic" id="profilePic" alt="Ayush Yadav">
+</div>
+
+
+<section class="hero" id="home">
+    <div class="hero-content" id="hero3d">
+        <h1 id="typewriter-h1">
+            <span class="tw-static"><span class="tw-a">A</span>YUSH</span>
+            <span class="tw-red"><span id="tw-text"></span></span>
+        </h1>
+        <a href="#about" class="btn" id="heroBtn">Exploree !!</a>
+    </div>
+</section>
+
+
+<section id="about" class="reveal">
+    <h2 class="section-title" id="sectionTitle">ABOUT ME</h2>
+    <div class="accordion" id="accordionContainer">
+        
+    </div>
+</section>
+
+
+<footer>
+    <p class="ft-tagline" id="footerTagline">Thank You For Visit</p>
+    <div class="ft-icons" id="footerIcons">
+        
+    </div>
+    <div class="ft-divider"></div>
+    <p class="ft-copy" id="footerCopy">Ayush Yadav 2026-27</p>
+</footer>
+
+
+<button class="admin-fab" id="adminFab" title="Admin Panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+    </svg>
+</button>
+
+
+<div class="admin-overlay" id="adminOverlay"></div>
+<div class="admin-panel glass-3d" id="adminPanel">
+    <div class="admin-header">
+        <h2>⚡ Admin Panel</h2>
+        <button class="admin-close" id="adminClose">✕</button>
+    </div>
+
+    
+    <div class="admin-auth" id="adminAuth">
+        <p class="admin-auth-label">Enter secret key</p>
+        <p class="admin-hint" style="margin-bottom:10px">Tip: open <code style="color:rgba(255,255,255,0.5);font-size:0.75rem">yoursite.com/#yourkey</code> to auto-unlock</p>
+        <div class="admin-input-row">
+            <input type="password" id="adminPassword" placeholder="Secret key..." class="admin-input" autocomplete="off">
+            <button class="admin-btn-primary" id="adminLogin">Enter</button>
+        </div>
+        <p class="admin-error" id="adminError"></p>
+    </div>
+
+    
+    <div class="admin-content" id="adminContent" style="display:none">
+
+        
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="profile">Profile</button>
+            <button class="admin-tab" data-tab="hero">Hero</button>
+            <button class="admin-tab" data-tab="cards">Cards</button>
+            <button class="admin-tab" data-tab="links">Links</button>
+            <button class="admin-tab" data-tab="footer">Footer</button>
+            <button class="admin-tab" data-tab="media">Media</button>
+        </div>
+
+        
+        <div class="admin-tab-pane active" id="tab-profile">
+            <h3 class="admin-section-label">Profile Picture</h3>
+            <div class="pfp-preview-row">
+                <img src="logo/ayush.jpg" id="adminPfpPreview" class="admin-pfp-preview" alt="PFP">
+                <div class="pfp-actions">
+                    <label class="admin-btn-secondary">
+                        Upload Image
+                        <input type="file" id="pfpUpload" accept="image/*" style="display:none">
+                    </label>
+                    <div class="admin-input-row">
+                        <input type="text" id="pfpUrl" placeholder="Or paste image URL..." class="admin-input">
+                        <button class="admin-btn-primary" id="pfpUrlBtn">Apply</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="admin-section-label" style="margin-top:20px">Name Title</h3>
+            <div class="admin-input-row">
+                <input type="text" id="editSiteName" placeholder="e.g. AYUSH" class="admin-input">
+                <button class="admin-btn-primary" onclick="applyNameTitle()">Apply</button>
+            </div>
+        </div>
+
+        
+        <div class="admin-tab-pane" id="tab-hero">
+            <h3 class="admin-section-label">Typewriter Phrases</h3>
+            <p class="admin-hint">One phrase per line</p>
+            <textarea id="editPhrases" class="admin-textarea" rows="8" spellcheck="false"></textarea>
+            <button class="admin-btn-primary" onclick="applyPhrases()">Save Phrases</button>
+
+            <h3 class="admin-section-label" style="margin-top:20px">Hero Button Text</h3>
+            <div class="admin-input-row">
+                <input type="text" id="editHeroBtn" placeholder="Exploree !!" class="admin-input">
+                <button class="admin-btn-primary" onclick="applyHeroBtn()">Apply</button>
+            </div>
+
+            <h3 class="admin-section-label" style="margin-top:20px">Section Title</h3>
+            <div class="admin-input-row">
+                <input type="text" id="editSectionTitle" placeholder="ABOUT ME" class="admin-input">
+                <button class="admin-btn-primary" onclick="applySectionTitle()">Apply</button>
+            </div>
+        </div>
+
+        
+        <div class="admin-tab-pane" id="tab-cards">
+            <h3 class="admin-section-label">Accordion Cards</h3>
+            <p class="admin-hint">Edit title and content of each card</p>
+            <div id="adminCardsList"></div>
+            <button class="admin-btn-secondary" onclick="addNewCard()">+ Add New Card</button>
+        </div>
+
+        
+        <div class="admin-tab-pane" id="tab-links">
+            <h3 class="admin-section-label">Social / Footer Links</h3>
+            <p class="admin-hint">Edit or add icon links in the footer</p>
+            <div id="adminLinksList"></div>
+            <button class="admin-btn-secondary" onclick="addNewLink()">+ Add New Link</button>
+            <p class="admin-hint" style="margin-top:8px">Icons: nexus, github, instagram, telegram, twitter, youtube, discord, linkedin</p>
+        </div>
+
+        
+        <div class="admin-tab-pane" id="tab-footer">
+            <h3 class="admin-section-label">Footer Tagline</h3>
+            <div class="admin-input-row">
+                <input type="text" id="editFooterTagline" class="admin-input" placeholder="Thank You For Visit">
+                <button class="admin-btn-primary" onclick="applyFooterTagline()">Apply</button>
+            </div>
+            <h3 class="admin-section-label" style="margin-top:20px">Footer Copyright</h3>
+            <div class="admin-input-row">
+                <input type="text" id="editFooterCopy" class="admin-input" placeholder="Ayush Yadav 2026-27">
+                <button class="admin-btn-primary" onclick="applyFooterCopy()">Apply</button>
+            </div>
+            <h3 class="admin-section-label" style="margin-top:20px">Random Sub-messages</h3>
+            <p class="admin-hint">One message per line</p>
+            <textarea id="editRandomMessages" class="admin-textarea" rows="7" spellcheck="false"></textarea>
+            <button class="admin-btn-primary" onclick="applyRandomMessages()">Save Messages</button>
+        </div>
+
+        
+        <div class="admin-tab-pane" id="tab-media">
+            <h3 class="admin-section-label">Overlay Darkness</h3>
+            <p class="admin-hint">Controls how dark the video background appears</p>
+            <div class="admin-slider-wrap">
+                <div class="admin-slider-row">
+                    <span class="admin-hint" style="margin:0;min-width:32px">0%</span>
+                    <input type="range" class="admin-slider" id="overlaySlider" min="0" max="100" value="67">
+                    <span class="admin-hint" style="margin:0;min-width:32px">100%</span>
+                    <span class="admin-slider-val" id="overlaySliderVal">67%</span>
+                </div>
+                <button class="admin-btn-primary" onclick="applyOverlayDark()">Save</button>
+            </div>
+
+            <h3 class="admin-section-label" style="margin-top:24px">Background Video</h3>
+            <p class="admin-hint">Paste a video URL or upload a new file</p>
+            <div class="admin-input-row">
+                <input type="text" id="editVideoUrl" class="admin-input" placeholder="video/anime.mp4 or https://...">
+                <button class="admin-btn-primary" onclick="applyVideoUrl()">Apply</button>
+            </div>
+            <label class="admin-btn-secondary" style="margin-top:8px;cursor:pointer">
+                Upload Video File
+                <input type="file" id="videoUpload" accept="video/*" style="display:none">
+            </label>
+            <p class="admin-hint" style="margin-top:6px">Note: uploaded video is stored as base64 — large files may slow the page</p>
+        </div>
+
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+<script src="video-playlist.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
